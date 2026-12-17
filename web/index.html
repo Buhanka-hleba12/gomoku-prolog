@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гомоку — пять в ряд</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <span class="logo-stone black"></span>
+        <span class="logo-stone white"></span>
+      </div>
+      <div>
+        <h1>Гомоку</h1>
+        <p class="tagline">пять в ряд — игра с компьютерным соперником на Prolog</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">SWI-Prolog</span>
+      <span class="badge">negamax + α–β</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-panel">
+      <div class="board-wrap">
+        <div class="board" id="board" role="group" aria-label="Игровое поле Гомоку"></div>
+      </div>
+      <div class="board-meta">
+        <span id="metaMode">…</span>
+        <span id="metaSize">…</span>
+        <span id="metaLevel">…</span>
+        <span id="metaStones">…</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card status-card" id="statusCard">
+        <div class="turn-row">
+          <span class="turn-stone empty" id="turnStone" aria-hidden="true"></span>
+          <div class="status-text">
+            <div class="status-main" id="statusMain">Загрузка…</div>
+            <div class="status-sub" id="statusSub">Соединение с локальным сервером</div>
+          </div>
+        </div>
+        <div class="ai-info" id="aiInfo" hidden></div>
+      </section>
+
+      <section class="card controls-card">
+        <h2>Партия</h2>
+        <div class="field-row">
+          <label for="modeSel">Режим</label>
+          <select id="modeSel">
+            <option value="human_vs_ai">Человек против компьютера</option>
+            <option value="human_human">Два игрока</option>
+            <option value="ai_vs_ai">Компьютер против компьютера</option>
+          </select>
+        </div>
+        <div class="field-two">
+          <div>
+            <label for="sizeSel">Доска</label>
+            <select id="sizeSel">
+              <option value="9">9 × 9</option>
+              <option value="11">11 × 11</option>
+              <option value="13">13 × 13</option>
+              <option value="15" selected>15 × 15</option>
+            </select>
+          </div>
+          <div>
+            <label for="levelSel">Сложность</label>
+            <select id="levelSel">
+              <option value="1">1 — новичок</option>
+              <option value="2" selected>2 — средний</option>
+              <option value="3">3 — сложный</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn primary" id="newBtn">Новая игра</button>
+        <div class="actions">
+          <button type="button" class="btn" id="undoBtn">↶ Отменить ход</button>
+          <button type="button" class="btn" id="hintBtn">💡 Подсказка</button>
+        </div>
+        <button type="button" class="btn ghost" id="autoBtn" hidden>⏸ Пауза</button>
+      </section>
+
+      <section class="card log-card">
+        <h2>История ходов</h2>
+        <ol class="moves" id="movesList" hidden></ol>
+        <p class="empty-log" id="emptyLog">Ходов пока нет — сделайте первый!</p>
+      </section>
+
+      <section class="card help-card">
+        <h2>Как играть</h2>
+        <p>Кликните по пустому пересечению, чтобы поставить камень. Побеждает тот, кто первым соберёт <b>пять в ряд</b> по горизонтали, вертикали или диагонали.</p>
+        <div class="legend">
+          <span><i class="stone-icon black"></i> X — вы, чёрные</span>
+          <span><i class="stone-icon white"></i> O — компьютер, белые</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">Локальный сервер SWI-Prolog · AI считает ход на сервере · доска рисуется в браузере</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

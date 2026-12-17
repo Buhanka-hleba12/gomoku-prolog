@@ -163,9 +163,21 @@ undo_move(G0, G1) :-
         G1 = game(Board1, Size, Turn1, Mode, Level, History1, Last1, playing)
     ).
 
-undo_count(human_vs_ai, History, 2) :-
-    length(History, L), L >= 2, !.
+% В партии с компьютером отменяем пару ходов; если последним ходил человек
+% и партия завершилась его победой (нечётная история) — отменяем один ход,
+% чтобы очередь снова была за человеком (X).
+undo_count(human_vs_ai, History, K) :-
+    length(History, L),
+    L >= 1,
+    (   L mod 2 =:= 1
+    ->  K = 1
+    ;   K = 2
+    ),
+    !.
 undo_count(human_vs_ai, _, 0).
+undo_count(ai_vs_ai, History, 1) :-
+    History \== [], !.
+undo_count(ai_vs_ai, _, 0).
 undo_count(human_human, History, 1) :- History \== [], !.
 undo_count(_, _, 0).
 

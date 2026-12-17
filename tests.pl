@@ -252,7 +252,20 @@ test(undo_removes_two_moves_vs_ai) :-
     gomoku:make_move(G1, 5, 6, G2),
     gomoku:undo_move(G2, G3),
     G3 = game(Board, 9, x, human_vs_ai, 2, [], none, playing),
-    cell(Board, 5, 5, '.').
+    cell(Board, 5, 5, '.'),
+    % Если партия закончилась победным ходом человека (нечётная история),
+    % отменяется только этот ход — очередь снова за X.
+    gomoku:new_game(9, human_vs_ai, 2, H0),
+    gomoku:make_move(H0, 1, 1, H1), gomoku:make_move(H1, 2, 1, H2),
+    gomoku:make_move(H2, 1, 2, H3), gomoku:make_move(H3, 2, 2, H4),
+    gomoku:make_move(H4, 1, 3, H5), gomoku:make_move(H5, 2, 3, H6),
+    gomoku:make_move(H6, 1, 4, H7), gomoku:make_move(H7, 2, 4, H8),
+    gomoku:make_move(H8, 1, 5, H9),
+    H9 = game(_, _, _, _, _, _, _, win(x)),
+    gomoku:undo_move(H9, H10),
+    H10 = game(B10, 9, x, human_vs_ai, 2, Hist10, 2-4, playing),
+    length(Hist10, 8),
+    cell(B10, 1, 5, '.').
 
 test(undo_on_empty_board_does_nothing) :-
     gomoku:new_game(9, human_vs_ai, 2, G),

@@ -11,5 +11,5 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y swi-prolog
-      - name: Run plunit tests
-        run: swipl -f tests.pl -g run_tests -t halt
+      - name: Run plunit tests (core + web)
+        run: make test
