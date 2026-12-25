@@ -8,20 +8,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <span class="logo-stone black"></span>
-        <span class="logo-stone white"></span>
-      </div>
-      <div>
-        <h1>Гомоку</h1>
-        <p class="tagline">пять в ряд — игра с компьютерным соперником на Prolog</p>
-      </div>
-    </div>
-    <div class="badges">
-      <span class="badge">SWI-Prolog</span>
-      <span class="badge">negamax + α–β</span>
-    </div>
+    <h1>Гомоку</h1>
   </header>
 
   <main class="layout">
@@ -80,10 +67,10 @@
         </div>
         <button type="button" class="btn primary" id="newBtn">Новая игра</button>
         <div class="actions">
-          <button type="button" class="btn" id="undoBtn">↶ Отменить ход</button>
-          <button type="button" class="btn" id="hintBtn">💡 Подсказка</button>
+          <button type="button" class="btn" id="undoBtn">Отменить ход</button>
+          <button type="button" class="btn" id="hintBtn">Подсказка</button>
         </div>
-        <button type="button" class="btn ghost" id="autoBtn" hidden>⏸ Пауза</button>
+        <button type="button" class="btn ghost" id="autoBtn" hidden>Пауза</button>
       </section>
 
       <section class="card log-card">
@@ -92,18 +79,9 @@
         <p class="empty-log" id="emptyLog">Ходов пока нет — сделайте первый!</p>
       </section>
 
-      <section class="card help-card">
-        <h2>Как играть</h2>
-        <p>Кликните по пустому пересечению, чтобы поставить камень. Побеждает тот, кто первым соберёт <b>пять в ряд</b> по горизонтали, вертикали или диагонали.</p>
-        <div class="legend">
-          <span><i class="stone-icon black"></i> X — вы, чёрные</span>
-          <span><i class="stone-icon white"></i> O — компьютер, белые</span>
-        </div>
-      </section>
+
     </aside>
   </main>
-
-  <footer class="footer">Локальный сервер SWI-Prolog · AI считает ход на сервере · доска рисуется в браузере</footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/static/app.js"></script>

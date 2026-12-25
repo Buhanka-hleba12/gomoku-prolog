@@ -86,8 +86,8 @@ start :-
 start(Port) :-
     start_server(Port),
     format(atom(URL), "http://localhost:~w/", [Port]),
-    format("~n  Гомоку запущена в браузере: ~w~n", [URL]),
-    format("  Сервер работает. Для остановки нажмите Ctrl+C.~n~n"),
+    format("~n  Гомоку запущена в браузере лол: ~w~n", [URL]),
+    format("  Все чики пуки.~n~n"),
     flush_output,
     (   open_browser_enabled
     ->  catch(www_open_url(URL), E, print_message(warning, E))
